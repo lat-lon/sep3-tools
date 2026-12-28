@@ -54,3 +54,7 @@ jobs:
         context: .
         push: true
         tags: ghcr.io/lat-lon/sep3-tools:${{ github.event.inputs.releaseVersion }}
+        build-args: |
+          BUILD_DATE=${{ github.event.head_commit.timestamp }}
+          VCS_REF=${{ github.sha }}
+          VCS_URL=${{ github.repositoryUrl }}
